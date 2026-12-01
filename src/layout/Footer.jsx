@@ -53,7 +53,10 @@ const Footer = () => {
                 {[
                   { name: "Home", path: "/" },
                   { name: "About Us", path: "/about-us" },
+                  { name: "Activities", path: "/activities" },
                   { name: "Events", path: "/events" },
+                  { name: "Resources", path: "/resources" },
+                  { name: "Join Us", path: "/volunteer" },
                   { name: "Contact Us", path: "/contact-us" },
                 ].map((link) => (
                   <li key={link.name}>
@@ -232,7 +235,10 @@ const Footer = () => {
               {[
                 { name: "Home", path: "/" },
                 { name: "About Us", path: "/about-us" },
+                { name: "Activities", path: "/activities" },
                 { name: "Events", path: "/events" },
+                { name: "Resources", path: "/resources" },
+                { name: "Join Us", path: "/volunteer" },
                 { name: "Contact Us", path: "/contact-us" },
               ].map((link) => (
                 <li key={link.name}>

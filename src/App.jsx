@@ -68,42 +68,24 @@ const WhatsAppButton = memo(function WhatsAppButton() {
   );
 });
 
-// Enhanced Skeleton Component with Full-Width Shimmering Bar Effect
+// Loading placeholder matching spotlight + peek carousel proportions
 const CarouselSkeleton = memo(function CarouselSkeleton() {
-  const isMobile = window.innerWidth < 768;
-
-
-
-
   return (
-    <>
-      <style>{`.animate-shimmer { /* Log to confirm CSS */ }`}</style>
-      <div className="relative w-full bg-gray-200 dark:bg-gray-700">
-        <div
-          className="w-full bg-gray-300 dark:bg-gray-600 animate-shimmer relative"
-          style={{
-            height: isMobile ? '50vh' : '80vh',
-            willChange: 'transform',
-          }}
-        ></div>
-        <div className="absolute bottom-0 w-full bg-black bg-opacity-50 p-4 rounded-t-lg">
-          <div className="flex items-center gap-2">
-            <div
-              className="h-4 w-4 bg-gray-400 dark:bg-gray-500 rounded-full animate-shimmer-small relative"
-              style={{ willChange: 'transform' }}
-            ></div>
-            <div
-              className="h-6 w-1/3 bg-gray-400 dark:bg-gray-500 rounded animate-shimmer-small relative"
-              style={{ willChange: 'transform' }}
-            ></div>
+    <div className="relative w-full overflow-hidden px-0 sm:px-1 py-2 sm:py-3">
+      <div className="mx-auto w-[84%] overflow-hidden rounded-xl sm:rounded-2xl border border-gray-100 dark:border-gray-700 bg-gray-200 dark:bg-gray-700 shadow-md">
+        <div className="relative aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/9] animate-pulse bg-gray-300 dark:bg-gray-600">
+          <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 md:p-5 space-y-2">
+            <div className="h-5 sm:h-6 w-2/3 rounded bg-gray-400/70 dark:bg-gray-500/70" />
+            <div className="h-3 sm:h-4 w-1/2 rounded bg-gray-400/50 dark:bg-gray-500/50" />
           </div>
-          <div
-            className="mt-2 h-4 w-2/3 bg-gray-400 dark:bg-gray-500 rounded animate-shimmer-small relative"
-            style={{ willChange: 'transform' }}
-          ></div>
         </div>
       </div>
-    </>
+      <div className="flex justify-center gap-2 pt-3 pb-1">
+        <div className="w-7 h-2.5 rounded-full bg-orange-300/80 dark:bg-orange-500/40" />
+        <div className="w-2.5 h-2.5 rounded-full bg-gray-300 dark:bg-gray-600" />
+        <div className="w-2.5 h-2.5 rounded-full bg-gray-300 dark:bg-gray-600" />
+      </div>
+    </div>
   );
 });
 CarouselSkeleton.displayName = "CarouselSkeleton";
@@ -213,22 +195,21 @@ function App() {
                         <QuotesSection />
                         <UpcomingEvents upcomingEvents={upcomingEvents} />
                         <UtilityButtons />
-                        {/* "Our Events" Heading */}
-                        <div className="bg-white dark:bg-gray-900 py-4 sm:py-6">
-                          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-900 dark:text-white text-center">
+                        {/* Our Events — heading + stage + CTA as one tight section */}
+                        <div className="bg-white dark:bg-gray-900 pt-5 sm:pt-6 pb-5 sm:pb-6">
+                          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-900 dark:text-white text-center mb-3 sm:mb-4">
                             Our Events
                           </h2>
-                        </div>
-                        {loading ? <CarouselSkeleton /> : <ImageCarousel carouselItems={carouselItems} />}
-                        {/* "View More Events" Link */}
-                        <div className="bg-white dark:bg-gray-900 py-4 sm:py-6 flex justify-center">
-                          <Link
-                            to="/events#featured-events"
-                            onClick={handleViewMoreEventsClick}
-                            className="px-6 py-2 bg-gradient-to-r from-orange-500 to-orange-400 text-white text-sm sm:text-base font-semibold rounded-full shadow-md hover:shadow-lg hover:scale-105 transition-all"
-                          >
-                            View More Events
-                          </Link>
+                          {loading ? <CarouselSkeleton /> : <ImageCarousel carouselItems={carouselItems} />}
+                          <div className="flex justify-center mt-3 sm:mt-4">
+                            <Link
+                              to="/events#featured-events"
+                              onClick={handleViewMoreEventsClick}
+                              className="px-6 py-2 bg-gradient-to-r from-orange-500 to-orange-400 text-white text-sm sm:text-base font-semibold rounded-full shadow-md hover:shadow-lg hover:scale-105 transition-all"
+                            >
+                              View More Events
+                            </Link>
+                          </div>
                         </div>
 
 
